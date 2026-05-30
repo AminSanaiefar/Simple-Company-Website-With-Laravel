@@ -25,6 +25,12 @@
     <!-- Code Editor  -->
     <link rel="stylesheet" href="{{ asset('frontend/assets/css/main.css') }}">
     <link rel="stylesheet" href="{{ asset('frontend/assets/css/app.min.css') }}">
+
+    <!-- Toaster -->
+    <link href="{{asset('backend/assets/toastr/toastr.min.css')}}" rel="stylesheet" type="text/css" />
+
+    <!-- Additional CSS's -->
+    @stack('styles')
 </head>
 <body>
 
@@ -70,12 +76,25 @@
 <script src="{{ asset('frontend/assets/js/slick.js') }}"></script>
 <script src="{{ asset('frontend/assets/js/app.js') }}"></script>
 
+<!-- Toaster Notification js-->
+<script src="{{asset('backend/assets/toastr/toastr.min.js')}}"></script>
+
+<script>
+    $(document).ready(function() {
+        @if(Session::has('message'))
+            <?php echo "toastr.".Session::get('alert-type')."('". Session::get('message') ."')"?>
+        @endif
+    })
+</script>
 
 @if (auth()->check())
     {{-- CSRF Token --}}
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <script src="{{ asset('assets/js/update-data-from-frontend.js') }}"></script>
 @endif
+
+<!-- Additional scripts -->
+@stack('scripts')
 
 </body>
 </html>

@@ -69,20 +69,55 @@
         <div class="col-lg-5">
           <div class="lonyo-contact-box box2" data-aos="fade-up" data-aos-duration="700">
             <h4>Fill the form below</h4>
-            <form action="#">
-              <div class="lonyo-main-field">
+            <form id="validate-form" action="{{ route('contact.us.send.message') }}" method="POST">
+                @csrf
+                <div class="form-group lonyo-main-field">
                 <p>Full name*</p>
-                <input type="text" placeholder="Enter your name">
+                <input
+                	class="form-control @error('name') is-invalid @enderror"
+	                type="text"
+	                name="name"
+	                required
+	                value="{{ old('name') }}"
+	                data-msg-required="Name required."
+	                placeholder="Enter your name"
+                >
+                @error('name')
+                    <span class="text-danger">{{ $message }}</span>
+                @enderror
               </div>
-              <div class="lonyo-main-field">
+              <br>
+              <div class="form-group lonyo-main-field">
                 <p>Email address*</p>
-                <input type="email" placeholder="Your email address">
+                <input
+                	class="form-control @error('email') is-invalid @enderror"
+                	type="email"
+            		name="email"
+            		required
+            		value="{{ old('email') }}"
+	                data-msg-required="Email required."
+            		placeholder="Your email address"
+            	>
+            	@error('email')
+                    <span class="text-danger">{{ $message }}</span>
+                @enderror
               </div>
+              <br>
               <p>Message</p>
-              <div class="lonyo-main-field-textarea">
-                <textarea class="button-text" name="textarea" placeholder="Write your message here..."></textarea>
+              <div class="form-group ">
+                <textarea
+                	class="form-control @error('message') is-invalid @enderror button-text"
+        	 		name="message"
+        	 		required
+        	 		value="{{ old('message') }}"
+	                data-msg-required="Message required."
+            	 	placeholder="Write your message here..."></textarea>
+            	@error('message')
+                    <span class="text-danger">{{ $message }}</span>
+                @enderror
               </div>
-              <button class="lonyo-default-btn extra-btn d-block" type="button">Send your message</button>
+              <br>
+              <button class="lonyo-default-btn extra-btn d-block" type="submit">Send your message</button>
             </form>
           </div>
         </div>
@@ -93,6 +128,15 @@
   <div class="responsive-map">
     <iframe class="lonyo-contact-us-map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2822.7806761080233!2d-93.29138368446431!3d44.96844997909819!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x52b32b6ee2c87c91%3A0xc20dff2748d2bd92!2sWalker+Art+Center!5e0!3m2!1sen!2sus!4v1514524647889" width="600" height="450" allowfullscreen=""></iframe>
   </div>
+
 @include('home.home-layout.qa')
+
 @include('home.home-layout.apps')
+
 @endsection
+
+@push('scripts')
+<!-- Validate -->
+<script src="{{asset('backend/assets/js/validate.min.js')}}"></script>
+<script src="{{asset('backend/assets/js/validate-message.js')}}"></script>
+@endpush

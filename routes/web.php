@@ -173,5 +173,10 @@ Route::controller(BlogController::class)->group(function () {
 });
 
 Route::controller(ContactUsController::class)->group(function () {
+    Route::middleware('auth')->group(function() {
+        Route::get('/contact-us/messages/all', 'ContactUsAllMessages')->name('contact.us.messages.all');
+        Route::delete('/contact-us/message/delete', 'ContactUsMessageBlog')->name('contact.us.messages.delete');
+    });
     Route::get('/contact-us', 'ContactUsPage')->name('contact.us.page');
+    Route::post('contact-us/message', 'SendContactMessage')->name('contact.us.send.message');
 });
